@@ -1,11 +1,11 @@
 AWSTemplateFormatVersion: "2010-09-09"
-Description: " S3 Bucket for our CICD PR"
+Description: "S3 Bucket for our CICD PR"
 
 Parameters:
   Environment:
     Type: String
     Default: test
-    AllowedValues: 
+    AllowedValues:
       - test
       - staging
       - production
@@ -14,12 +14,12 @@ Resources:
   MyS3Bucket:
     Type: 'AWS::S3::Bucket'
     Properties:
-    BucketName: !Sub '${AWS::StackName}-${Environment}-${AWS::AccountId}-${AWS::Region}'
-    Tags:
-      - Key: Environment
-        Value: !Ref Environment
-      - Key: Environment
-        Value: GithubActionsTesting
+      BucketName: !Sub '${AWS::StackName}-${Environment}-${AWS::AccountId}-${AWS::Region}'
+      Tags:
+        - Key: Environment
+          Value: !Ref Environment
+        - Key: ManagedBy
+          Value: GithubActionsTesting
 
 Outputs:
   BucketName:
