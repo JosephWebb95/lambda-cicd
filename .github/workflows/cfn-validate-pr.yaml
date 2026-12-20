@@ -2,8 +2,14 @@ name: Validate CloudFormation on PR
 
 on:
   pull_request:
-    paths:
-      - 'cloudformation/**'
+  types: 
+    0:opened
+    1:synchronize
+    2:reopened
+    3:closed
+
+  paths:
+    - 'cloudformation/**'
 
 permissions:
   pull-requests: write
@@ -12,6 +18,7 @@ permissions:
 jobs:
   validate-cfn:
     runs-on: ubuntu-latest
+    if: github.event.action != 'closed'
     steps:
       - uses: actions/checkout@v4
       
