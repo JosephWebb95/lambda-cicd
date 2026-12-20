@@ -3,5 +3,5 @@ import json
 def lambda_handler(event, context):
     return {
         'statusCode':200,
-        'body': json.dumps{'Hello, this has been changed as a testing'}
+        'body': json.dumps('Hello, this has been changed as a testing')
     }
