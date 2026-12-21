@@ -1,5 +1,5 @@
 AWSTemplateFormatVersion: "2010-09-09"
-Description: "S3 Bucket for our CICD PR - testing the cleanup again V4"
+Description: "S3 Bucket for our CICD PR - testing the cleanup again V3"
 
 Parameters:
   Environment:
