@@ -2,12 +2,7 @@ name: Validate CloudFormation on PR
 
 on:
   pull_request:
-    types: 
-      0:opened
-      1:synchronize
-      2:reopened
-      3:closed
-
+    types: [opened, synchronize, reopened, closed]
     paths:
       - 'cloudformation/**'
 
